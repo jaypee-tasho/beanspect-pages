@@ -1,0 +1,42 @@
+<!doctype html>                                                                        <!-- page-type html -->
+<!-- #89 (Jaypee picked A, 1 Dec). Where Beanspect's sign-up email link lands (Supabase's Site URL). Supabase confirms the email before it sends the browser here, so this page only says what happened, from the part of the address after # (or ?): a sign-in = confirmed, an error = an old or used link, nothing = someone opened the page by hand -->
+<html lang="en">                                                                       <!-- html language is english -->
+<head>                                                                                 <!-- head -->
+  <meta charset="utf-8">                                                               <!-- letters are utf-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">                 <!-- page-width is phone's width , zoom is 1 -->
+  <meta name="robots" content="noindex">                                               <!-- search-engines don't list it -->
+  <title>Beanspect</title>                                                             <!-- tab-name Beanspect -->
+  <link href="https://fonts.googleapis.com/css2?family=Concert+One&display=swap" rel="stylesheet">   <!-- bring-in font Concert-One (the app's wordmark) -->
+  <style>                                                                              /* looks { */
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #E4E1D6; color: #2B1D14; font-family: system-ui, sans-serif; }   /* page : no edge , full height , centre the card , canvas colour , text-primary colour , phone's own font */
+    main { margin: 16px; padding: 32px 24px; max-width: 360px; background: #F5F4EE; border: 1px solid #E2D3BF; border-radius: 16px; text-align: center; }   /* card : 16 edge , 32/24 inside , at most 360 wide , surface colour , border colour , round 16 , text centred */
+    h1 { margin: 0 0 24px; font-family: "Concert One", sans-serif; font-weight: 400; font-size: 40px; color: #4A2C1D; }   /* title : 24 under , font Concert-One , normal weight , size 40 , espresso colour */
+    #note { margin: 0 0 8px; font-weight: 600; }                                       /* note : 8 under , bold */
+    #detail { margin: 0; color: #6F5B4B; }                                             /* detail : no edge , text-secondary colour */
+    .good { color: #518D3A; }                                                          /* good : sound colour (green) */
+    .bad { color: #CE2C1D; }                                                           /* bad : defect colour (red) */
+  </style>                                                                             <!-- } -->
+</head>                                                                                <!-- end head -->
+<body>                                                                                 <!-- body -->
+  <main>                                                                               <!-- card -->
+    <h1>Beanspect</h1>                                                                 <!-- title Beanspect -->
+    <p id="note">Beanspect's email links open here</p>                                 <!-- note (for a page opened by hand) -->
+    <p id="detail">Open the link from your email.</p>                                  <!-- detail -->
+  </main>                                                                              <!-- end card -->
+  <script>                                                                             // program {
+    const link = new URLSearchParams(location.hash.slice(1) + "&" + location.search.slice(1));   // fixed link is new address-parts ( location's after-# 's cut ( 1 ) + & + location's after-? 's cut ( 1 ) )
+    const note = document.getElementById("note");                                      // fixed note is page's get-by-id ( text note )
+    const detail = document.getElementById("detail");                                  // fixed detail is page's get-by-id ( text detail )
+    if (link.get("error")) {                                                           // if link's get ( text error ) {
+      note.textContent = "This link is old or was already used";                       //   note's text is text This-link-is-old-or-was-already-used
+      note.className = "bad";                                                          //   note's look is text bad
+      detail.textContent = "Try logging in to Beanspect. If your email was confirmed before, it works.";   //   detail's text is text Try-logging-in ...
+    } else if (link.get("access_token") || link.get("code")) {                        // } else if link's get ( text access_token ) or link's get ( text code ) {
+      note.textContent = "Your email is confirmed";                                    //   note's text is text Your-email-is-confirmed
+      note.className = "good";                                                         //   note's look is text good
+      detail.textContent = "Go back to Beanspect and log in with your username and password.";   //   detail's text is text Go-back-to-Beanspect ...
+    }                                                                                  // }
+    history.replaceState(null, "", location.pathname);                                 // history's replace ( nothing , text empty , location's path ) : the sign-in in the address is wiped
+  </script>                                                                            <!-- } -->
+</body>                                                                                <!-- end body -->
+</html>                                                                                <!-- end html -->
